@@ -12,7 +12,7 @@ const CONFIG={API_BASE:'/api/v1',USE_MOCK:true,TOKEN:null};
 async function request(p,o={}){const r=await fetch(CONFIG.API_BASE+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(CONFIG.TOKEN?{Authorization:'Bearer '+CONFIG.TOKEN}:{})},body:o.body?JSON.stringify(o.body):undefined});if(!r.ok)throw new Error('Request failed ('+r.status+')');return r.json()}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const MOCK={
- dash:{active:7,completed:2,pending:6,health:54,weekDelta:'+1 this week',summary:'Start with Mwangi family: the registrar needs a certified survey map by Friday. Then call Grace Wanjiru, who has not been contacted for 30 days.'},
+ dash:{active:7,completed:2,pending:6,health:54,weekDelta:'+1 this week',summary:'CaseDira has identified urgent deadlines,missing documents and stalled follow-ups across your active cases.'},
  cases:[
   {id:'NM-101',client:'Mwangi family',community:'Kilifi',cat:'Land',issue:'Land title dispute',stage:'Survey map requested',status:'Needs action',tone:'b',progress:75,timeline:[{t:'Registrar asked for certified survey map',d:'2 hours ago'},{t:'Objection filed with land office',d:'28 Nov'},{t:'Case opened at community meeting',d:'12 Oct'}]},
   {id:'NM-102',client:'Hawa Said',community:'Riverside',cat:'Water',issue:'Water access rights',stage:'Evidence gathering',status:'In progress',tone:'',progress:50,timeline:[{t:'Asked about court fee waiver',d:'Mon'},{t:'Water committee statement recorded',d:'30 Nov'}]},
